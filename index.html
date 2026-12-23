@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Apotek Samarinda - Solusi Kesehatan Terpercaya</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F0FDFA',
+                            100: '#CCFBF1',
+                            200: '#99F6E4',
+                            500: '#14B8A6',
+                            600: '#0D9488', // Warna utama hijau zamrud
+                            700: '#0F766E', // Warna utama lebih gelap untuk hover
+                            800: '#115E59',
+                            900: '#134E4A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons untuk ikon SVG yang bersih dan konsisten -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-800">
+
+    <!-- 1. Navbar (Sticky Header) -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Nama Apotek -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:bg-brand-700 transition-colors">
+                        <i data-lucide="plus" class="w-6 h-6 stroke-[3]"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-bold text-slate-900 leading-tight">Central Apotek</span>
+                        <span class="block text-xs font-medium text-brand-600 tracking-wide">SAMARINDA</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#beranda" class="hover:text-brand-600 transition-colors">Beranda</a>
+                    <a href="#layanan" class="hover:text-brand-600 transition-colors">Layanan</a>
+                    <a href="#kategori" class="hover:text-brand-600 transition-colors">Kategori Produk</a>
+                    <a href="#tebus-resep" class="hover:text-brand-600 transition-colors">Tebus Resep</a>
+                    <a href="#kontak" class="hover:text-brand-600 transition-colors">Lokasi & Kontak</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop & Tombol Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Central%20Apotek%20Samarinda,%20saya%20ingin%20bertanya%20mengenai%20obat." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md shadow-brand-600/20 transition-all hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Pesan via WhatsApp</span>
+                    </a>
+
+                    <!-- Tombol Hamburger Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">Beranda</a>
+            <a href="#layanan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">Layanan</a>
+            <a href="#kategori" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">Kategori Produk</a>
+            <a href="#tebus-resep" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">Tebus Resep</a>
+            <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">Lokasi & Kontak</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6281234567890?text=Halo%20Central%20Apotek%20Samarinda,%20saya%20ingin%20bertanya%20mengenai%20obat." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex justify-center items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-3.5 rounded-xl shadow-sm transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Pesan via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-brand-50/60 to-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Dekorasi Latar Halus -->
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-brand-100/50 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-teal-100/40 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Kolom Teks Kiri -->
+                <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                        <span>Apotek Resmi di Samarinda, Kalimantan Timur</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                        Solusi Kesehatan Terpercaya untuk Keluarga di <span class="text-brand-600">Samarinda</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Menyediakan obat resep, obat bebas, vitamin, dan alat kesehatan lengkap dengan pelayanan apoteker ramah & konsultasi gratis.
+                    </p>
+
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#tebus-resep" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                            <span>Tebus Resep Sekarang</span>
+                        </a>
+                        <a href="#layanan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-8 py-4 rounded-2xl border border-slate-200 shadow-sm transition-all">
+                            <span>Lihat Layanan</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Badge Keunggulan Singkat -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-sm font-medium text-slate-600">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i>
+                            <span>100% Obat Asli</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-5 h-5 text-brand-600"></i>
+                            <span>Dilayani Apoteker Berlisensi</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="zap" class="w-5 h-5 text-brand-600"></i>
+                            <span>Respon Cepat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Kanan -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-slate-200/80 border-4 border-white aspect-[4/3] bg-slate-100">
+                        <img 
+                            src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Suasana Central Apotek Samarinda yang bersih dan higienis" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x600/F0FDFA/0D9488?text=Central+Apotek+Samarinda'"
+                        >
+                        <!-- Kartu Mengambang Status Buka -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Buka Setiap Hari</p>
+                                <p class="text-sm font-bold text-slate-900">08.00 – 22.00 WITA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Layanan Unggulan -->
+    <section id="layanan" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider">Layanan Unggulan</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Pelayanan Kesehatan yang Mudah & Nyaman</h2>
+                <p class="text-slate-600">Kami hadir untuk memudahkan Anda mendapatkan obat dan informasi kesehatan yang akurat tanpa harus antre lama.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Kartu 1 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-brand-600/5 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="file-plus-2" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Tebus Resep Dokter</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Praktis tanpa menunggu lama. Cukup kirim foto resep dokter lewat WhatsApp, kami siapkan obat Anda.</p>
+                </div>
+
+                <!-- Kartu 2 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-brand-600/5 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="stethoscope" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Konsultasi Apoteker</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Tanya dosis, aturan pakai, efek samping, dan interaksi obat langsung kepada apoteker berlisensi kami secara gratis.</p>
+                </div>
+
+                <!-- Kartu 3 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-brand-600/5 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="truck" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Layanan Antar / Delivery</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Sedang kurang sehat untuk keluar rumah? Pesanan obat Anda bisa kami antar khusus area Kota Samarinda.</p>
+                </div>
+
+                <!-- Kartu 4 -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-brand-600/5 hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="package-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Obat & Alat Kesehatan Lengkap</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Menyediakan berbagai obat resep, obat bebas, vitamin, hingga alat kesehatan standar medis berizin resmi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Kategori Produk Populer -->
+    <section id="kategori" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div class="max-w-2xl space-y-3">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider">Kategori Produk</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Kebutuhan Kesehatan Keluarga</h2>
+                    <p class="text-slate-600">Pilih kategori produk yang Anda butuhkan dan tanyakan ketersediaan stok kepada kami via WhatsApp.</p>
+                </div>
+                <a href="https://wa.me/6281234567890?text=Halo%20Central%20Apotek%20Samarinda,%20saya%20ingin%20cek%20ketersediaan%20produk." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors shrink-0">
+                    <span>Tanya Ketersediaan Stok</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kategori 1 -->
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencari%20Obat%20Bebas%20%26%20Flu/Batuk." target="_blank" rel="noopener noreferrer"
+                   class="flex items-start gap-5 p-6 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-brand-200 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-white shadow-sm text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="pill" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">Obat Bebas & Flu/Batuk</h3>
+                        <p class="text-sm text-slate-500 mt-1">Pereda demam, nyeri, flu, batuk, maag, dan alergi.</p>
+                    </div>
+                </a>
+
+                <!-- Kategori 2 -->
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencari%20Vitamin%20%26%20Suplemen%20Daya%20Tahan%20Tubuh." target="_blank" rel="noopener noreferrer"
+                   class="flex items-start gap-5 p-6 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-brand-200 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-white shadow-sm text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">Vitamin & Suplemen Daya Tahan Tubuh</h3>
+                        <p class="text-sm text-slate-500 mt-1">Multivitamin harian untuk anak, dewasa, hingga lansia.</p>
+                    </div>
+                </a>
+
+                <!-- Kategori 3 -->
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencari%20produk%20Perawatan%20Ibu%20%26%20Anak." target="_blank" rel="noopener noreferrer"
+                   class="flex items-start gap-5 p-6 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-brand-200 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-white shadow-sm text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="baby" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">Perawatan Ibu & Anak</h3>
+                        <p class="text-sm text-slate-500 mt-1">Susu formula khusus, vitamin ibu hamil, dan perawatan bayi.</p>
+                    </div>
+                </a>
+
+                <!-- Kategori 4 -->
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencari%20Alat%20Kesehatan%20%26%20P3K." target="_blank" rel="noopener noreferrer"
+                   class="flex items-start gap-5 p-6 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-brand-200 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-white shadow-sm text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">Alat Kesehatan & P3K</h3>
+                        <p class="text-sm text-slate-500 mt-1">Tensimeter, termometer, masker medis, plester, dan kotak P3K.</p>
+                    </div>
+                </a>
+
+                <!-- Kategori 5 -->
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencari%20Obat%20Resep%20%26%20Penyakit%20Kronis." target="_blank" rel="noopener noreferrer"
+                   class="flex items-start gap-5 p-6 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-brand-200 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-white shadow-sm text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">Obat Resep & Penyakit Kronis</h3>
+                        <p class="text-sm text-slate-500 mt-1">Kebutuhan obat hipertensi, diabetes, kolesterol, dan resep dokter.</p>
+                    </div>
+                </a>
+
+                <!-- Kategori 6 -->
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencari%20produk%20Perawatan%20Kulit%20%26%20Kebersihan%20Diri." target="_blank" rel="noopener noreferrer"
+                   class="flex items-start gap-5 p-6 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-brand-200 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-white shadow-sm text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">Perawatan Kulit & Kebersihan Diri</h3>
+                        <p class="text-sm text-slate-500 mt-1">Salep kulit, antiseptik, sabun medis, dan hand sanitizer.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Cara Pesan / Tebus Resep Mudah -->
+    <section id="tebus-resep" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Efek Dekoratif -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-600/20 border border-brand-500/30 text-brand-200 text-xs font-bold uppercase tracking-wider">Tebus Resep Mudah</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">3 Langkah Praktis Pesan Obat dari Rumah</h2>
+                <p class="text-slate-300">Tanpa ribet dan hemat waktu. Apoteker kami siap melayani Anda dengan cepat melalui WhatsApp.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Langkah 1 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700 p-8 rounded-3xl relative">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white font-extrabold text-xl flex items-center justify-center mb-6 shadow-lg shadow-brand-600/30">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Kirim Foto Resep / Daftar Obat</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Klik tombol WhatsApp dan kirimkan foto resep dokter yang jelas atau tuliskan nama obat yang sedang Anda butuhkan.</p>
+                </div>
+
+                <!-- Langkah 2 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700 p-8 rounded-3xl relative">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white font-extrabold text-xl flex items-center justify-center mb-6 shadow-lg shadow-brand-600/30">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Konfirmasi Stok & Biaya</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Apoteker kami segera memeriksa ketersediaan stok, menyiapkan obat, serta mengonfirmasi total biaya dan estimasi waktu.</p>
+                </div>
+
+                <!-- Langkah 3 -->
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700 p-8 rounded-3xl relative">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white font-extrabold text-xl flex items-center justify-center mb-6 shadow-lg shadow-brand-600/30">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ambil atau Diantar ke Rumah</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Anda bisa langsung mengambil pesanan di Central Apotek Samarinda atau tunggu diantar ke alamat Anda di Samarinda.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/6281234567890?text=Halo%20Central%20Apotek%20Samarinda,%20saya%20ingin%20menebus%20resep%20dokter." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold px-8 py-4 rounded-2xl shadow-xl shadow-brand-600/30 transition-all hover:-translate-y-0.5">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Kirim Resep via WhatsApp Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Tentang Kami & Mengapa Memilih Kami -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Apoteker Central Apotek Samarinda melayani dengan ramah" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x600/F8FAFC/0F766E?text=Pelayanan+Apoteker'"
+                        >
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider">Tentang Kami</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Mengapa Memilih Central Apotek Samarinda?</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        <strong>Central Apotek Samarinda</strong> berkomitmen menjadi mitra kesehatan keluarga Anda di Kalimantan Timur. Kami hanya menyediakan produk resmi berizin BPOM dengan penyimpanan sesuai standar kefarmasian serta pelayanan yang jujur, ramah, dan edukatif.
+                    </p>
+
+                    <ul class="space-y-4 pt-2">
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-900">100% Resmi & Terdaftar BPOM</span>
+                                <p class="text-sm text-slate-600">Seluruh obat dan suplemen berasal dari distributor resmi dengan masa kedaluwarsa yang selalu terpantau.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-900">Edukasi Obat yang Jelas</span>
+                                <p class="text-sm text-slate-600">Setiap pembelian disertai penjelasan aturan pakai yang mudah dipahami oleh semua kalangan.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-900">Harga Jujur & Transparan</span>
+                                <p class="text-sm text-slate-600">Kami menginformasikan harga di awal sebelum pesanan Anda disiapkan atau dikirim.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Lokasi, Jam Operasional & Kontak -->
+    <section id="kontak" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider">Lokasi & Kontak</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Kunjungi atau Hubungi Kami</h2>
+                <p class="text-slate-600">Kami siap melayani kebutuhan kesehatan Anda langsung di apotek maupun secara online.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Kartu Informasi -->
+                <div class="lg:col-span-5 bg-slate-50 border border-slate-100 rounded-3xl p-8 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Alamat Lengkap</h3>
+                                <p class="text-sm text-slate-600 mt-1">Jl. Lambung Mangkurat No. 123 (Contoh Alamat), Kec. Sungai Pinang, Kota Samarinda, Kalimantan Timur 75117</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Jam Operasional</h3>
+                                <p class="text-sm text-slate-600 mt-1">Senin – Minggu: 08.00 – 22.00 WITA</p>
+                                <p class="text-xs font-medium text-brand-600 mt-1">Tetap buka di hari libur nasional</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">WhatsApp & Telepon</h3>
+                                <p class="text-sm text-slate-600 mt-1">+62 812-3456-7890</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/6281234567890?text=Halo%20Central%20Apotek%20Samarinda,%20saya%20ingin%20menanyakan%20lokasi%20apotek." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3.5 rounded-xl shadow-md transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Hubungi via WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Area Embed Peta (Google Maps Placeholder) -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 shadow-sm min-h-[320px] bg-slate-100 relative">
+                    <iframe 
+                        title="Peta Lokasi Central Apotek Samarinda"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=117.1300%2C-0.5100%2C117.1750%2C-0.4750&amp;layer=mapnik" 
+                        class="w-full h-full min-h-[320px] border-0" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                <!-- Info Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                            <i data-lucide="plus" class="w-5 h-5 stroke-[3]"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">Central Apotek Samarinda</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Solusi kesehatan terpercaya untuk keluarga di Samarinda. Menyediakan obat asli, vitamin, dan alat kesehatan dengan pelayanan ramah.
+                    </p>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#beranda" class="hover:text-brand-400 transition-colors">Beranda</a></li>
+                        <li><a href="#layanan" class="hover:text-brand-400 transition-colors">Layanan Unggulan</a></li>
+                        <li><a href="#kategori" class="hover:text-brand-400 transition-colors">Kategori Produk</a></li>
+                        <li><a href="#tebus-resep" class="hover:text-brand-400 transition-colors">Tebus Resep</a></li>
+                        <li><a href="#kontak" class="hover:text-brand-400 transition-colors">Lokasi & Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak Singkat -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Kontak Kami</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i>
+                            <span>Samarinda, Kalimantan Timur</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                            <span>+62 812-3456-7890</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                            <span>Senin – Minggu, 08.00 – 22.00 WITA</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-sm text-slate-500">
+                <p>&copy; 2026 Central Apotek Samarinda. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Button WhatsApp -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Central%20Apotek%20Samarinda,%20saya%20ingin%20berkonsultasi." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp Central Apotek Samarinda"
+       class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold px-5 py-3.5 rounded-full shadow-2xl hover:scale-105 transition-all">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="hidden sm:inline text-sm">Chat WhatsApp</span>
+    </a>
+
+    <!-- Script Inisialisasi Ikon & Interaksi Menu Mobile -->
+    <script>
+        // Render semua ikon Lucide
+        lucide.createIcons();
+
+        // Logika Buka/Tutup Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile otomatis saat tautan diklik
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
